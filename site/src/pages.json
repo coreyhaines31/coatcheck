@@ -9,6 +9,16 @@
     "updated": "2026-10-17"
   },
   {
+    "path": "demo/index.html",
+    "title": "Coat Check Live Demo: Try It in Your Browser",
+    "crumb": "Live demo",
+    "description": "Try Coat Check in your browser: add sample menu bar icons, watch the notch hide them, and open any hidden icon from the Coat Check menu.",
+    "og_title": "Coat Check live demo: watch the notch hide your icons",
+    "og_description": "A web copy of a MacBook menu bar and the Coat Check menu, on sample data. Add icons, watch the notch hide them, and open them in place.",
+    "body_class": "demo-page",
+    "updated": "2026-12-03"
+  },
+  {
     "path": "guides/index.html",
     "title": "Mac Menu Bar Guides: Hide, Customize, Fix — Coat Check",
     "crumb": "Guides",
