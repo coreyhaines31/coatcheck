@@ -114,8 +114,8 @@ for page in pages:
     values['url'] = site + path.removesuffix('index.html')
     values['og_image'] = site + ('og-video.png' if path == 'index.html' else 'og.png')
     values['og_video'] = og_video(path)
-    # Only the homepage mounts the app's popover.
-    values['page_css'] = '  <link rel="stylesheet" href="/popover.css">\n' if path == 'index.html' else ''
+    # Only the homepage and the live demo mount the app's popover.
+    values['page_css'] = '  <link rel="stylesheet" href="/popover.css">\n' if path in ('index.html', 'demo/index.html') else ''
     content = (source / 'pages' / path).read_text().strip().replace('{{breadcrumbs}}', breadcrumbs(page, values['url']))
     values['content'] = fill(content)
     values['structured_data'] = structured_data(page, values['url'], values['content'])

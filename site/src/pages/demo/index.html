@@ -1,0 +1,381 @@
+{{breadcrumbs}}
+<section class="wrap demo-head" aria-labelledby="demo-title">
+  <p class="bx-badge"><i aria-hidden="true"></i>Live demo · Sample data</p>
+  <h1 id="demo-title">Watch the notch hide your icons. Then get them back.</h1>
+  <p class="lede">This is a MacBook menu bar and the Coat Check menu, rebuilt for the web. Turn sample apps on until the notch swallows their icons, watch the gauge climb, then click a hidden icon in the menu to open it in place.</p>
+</section>
+
+<section class="wrap demo" aria-labelledby="apps-title">
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="alu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1f2f2"></stop><stop offset=".55" stop-color="#cfd1d2"></stop><stop offset="1" stop-color="#b9bbbd"></stop></linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="1" y2=".3"><stop offset=".15" stop-color="#fff" stop-opacity="0"></stop><stop offset=".42" stop-color="#fff" stop-opacity=".55"></stop><stop offset=".7" stop-color="#fff" stop-opacity="0"></stop></linearGradient>
+    <pattern id="brush" width="100" height="1.4" patternUnits="userSpaceOnUse"><rect width="100" height=".45" fill="#fff" opacity=".35"></rect><rect y=".8" width="100" height=".3" fill="#000" opacity=".05"></rect></pattern>
+    <linearGradient id="chrome" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbfbfb"></stop><stop offset=".35" stop-color="#8c8e90"></stop><stop offset=".55" stop-color="#eeeff0"></stop><stop offset=".8" stop-color="#6e7072"></stop><stop offset="1" stop-color="#d9dadb"></stop></linearGradient>
+    <radialGradient id="spun" cx=".45" cy=".4" r=".65"><stop offset="0" stop-color="#ffffff"></stop><stop offset=".45" stop-color="#c9cbcd"></stop><stop offset=".8" stop-color="#8f9193"></stop><stop offset="1" stop-color="#b8babc"></stop></radialGradient>
+    <radialGradient id="face" cx=".5" cy="1.1" r="1"><stop offset="0" stop-color="#e2ddcf"></stop><stop offset=".7" stop-color="#f4f2eb"></stop></radialGradient>
+    <radialGradient id="faceLit" cx=".5" cy="1.1" r="1"><stop offset="0" stop-color="#e4b768"></stop><stop offset=".75" stop-color="#f6dfaa"></stop></radialGradient>
+    <radialGradient id="glass" cx=".38" cy=".32" r=".7"><stop offset="0" stop-color="#4a5566"></stop><stop offset=".35" stop-color="#151a22"></stop><stop offset="1" stop-color="#05070a"></stop></radialGradient>
+    <linearGradient id="black" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2b2c"></stop><stop offset="1" stop-color="#141415"></stop></linearGradient>
+  </defs>
+</svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="g-fuel" viewBox="0 0 18 18"><rect x="1.75" y="3.5" width="14.5" height="11" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.5"></rect><path d="M3.5 7.95A7.4 7.4 0 0 1 14.5 7.95" fill="none" stroke="currentColor" stroke-width="1"></path><path d="M3.5 7.95A7.4 7.4 0 0 1 5.76 6.25" fill="none" stroke="currentColor" stroke-width="2.4"></path><line x1="9" y1="12.9" x2="13.32" y2="6.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></line><circle cx="9" cy="12.9" r="1.19" fill="currentColor"></circle></symbol><symbol id="g-spare" viewBox="0 0 18 18"><path d="M3.41 14.59A7.9 7.9 0 1 1 16.87 9.69" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"></path><path d="M16.87 9.69A7.9 7.9 0 0 1 14.59 14.59" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path><mask id="gk2" maskUnits="userSpaceOnUse" x="0" y="0" width="18" height="18"><rect width="18" height="18" fill="#fff"></rect><line x1="7.62" y1="8.78" x2="4.85" y2="8.34" stroke="#010101" stroke-width="1.5" stroke-linecap="round"></line></mask><g mask="url(#gk2)"><circle cx="9" cy="9" r="5.3" fill="currentColor"></circle></g></symbol><symbol id="g-disk" viewBox="0 0 18 18"><mask id="gk3" maskUnits="userSpaceOnUse" x="0" y="0" width="18" height="18"><rect width="18" height="18" fill="#fff"></rect><circle cx="9" cy="4.7" r="2.15" fill="#010101"></circle><circle cx="12.72" cy="11.15" r="2.15" fill="#010101"></circle><circle cx="5.28" cy="11.15" r="2.15" fill="#010101"></circle><circle cx="9" cy="9" r="4.67" fill="#fff"></circle><circle cx="9" cy="9" r="1" fill="#010101"></circle></mask><g mask="url(#gk3)"><circle cx="9" cy="9" r="8.1" fill="currentColor"></circle></g></symbol><symbol id="g-oil" viewBox="0 0 18 18"><circle cx="9" cy="9" r="7.6" fill="none" stroke="currentColor" stroke-width="1.5"></circle><line x1="14.6" y1="9" x2="15.6" y2="9" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"></line><line x1="9" y1="14.6" x2="9" y2="15.6" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"></line><line x1="3.4" y1="9" x2="2.4" y2="9" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"></line><mask id="gk4" maskUnits="userSpaceOnUse" x="0" y="0" width="18" height="18"><rect width="18" height="18" fill="#fff"></rect><line x1="8.31" y1="7.56" x2="6.68" y2="4.13" stroke="#010101" stroke-width="1.4" stroke-linecap="round"></line></mask><g mask="url(#gk4)"><path fill="currentColor" d="M1.4 9A7.6 7.6 0 0 1 16.6 9Z"></path></g><circle cx="9" cy="9" r="1.1" fill="currentColor"></circle></symbol><symbol id="g-wifi" viewBox="0 0 18 18"><rect x="0.75" y="4" width="7.5" height="10" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.5"></rect><line x1="4.5" y1="12.4" x2="7.78" y2="6.44" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"></line><circle cx="4.5" cy="12.4" r="0.94" fill="currentColor"></circle><rect x="9.75" y="4" width="7.5" height="10" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.5"></rect><line x1="13.5" y1="12.4" x2="16.27" y2="6.19" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"></line><circle cx="13.5" cy="12.4" r="0.94" fill="currentColor"></circle></symbol><symbol id="g-green" viewBox="0 0 18 18"><mask id="gk6" maskUnits="userSpaceOnUse" x="0" y="0" width="18" height="18"><rect width="18" height="18" fill="#fff"></rect><circle cx="8.25" cy="10" r="4.5" fill="none" stroke="#010101" stroke-width="1.3"></circle></mask><g mask="url(#gk6)"><circle cx="8.25" cy="10" r="7.35" fill="currentColor"></circle></g><circle cx="15.4" cy="2.7" r="2.3" fill="currentColor"></circle></symbol><symbol id="g-hand" viewBox="0 0 18 18"><path fill="currentColor" d="M15.6 5.5V15.8" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"></path><path fill="currentColor" d="M17 7.5V14" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"></path><rect x="1.8" y="3" width="11.8" height="14" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.5"></rect><rect fill="currentColor" x="4.5" y="2" width="6.4" height="3.2" rx=".9"></rect><rect x="6.3" y=".6" width="2.8" height="2" rx=".9" fill="none" stroke="currentColor" stroke-width="1"></rect><line x1="4.6" y1="8.8" x2="10.8" y2="8.8" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"></line><line x1="4.6" y1="11.6" x2="10.8" y2="11.6" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"></line><line x1="4.6" y1="14.2" x2="8.8" y2="14.2" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"></line></symbol><symbol id="g-coat" viewBox="0 0 18 18"><rect fill="currentColor" x="3.8" y="2.5" width="2.1" height="13" rx=".8"></rect><rect fill="currentColor" x="12.1" y="2.5" width="2.1" height="13" rx=".8"></rect><mask id="gk8" maskUnits="userSpaceOnUse" x="0" y="0" width="18" height="18"><rect width="18" height="18" fill="#fff"></rect><line x1="9" y1="3" x2="9" y2="15" stroke="#010101" stroke-width=".8"></line></mask><g mask="url(#gk8)"><path fill="currentColor" d="M6.2 4.2L7.6 7.4L9 4.2L10.4 7.4L11.8 4.2L11.8 13.8L10.4 10.6L9 13.8L7.6 10.6L6.2 13.8Z"></path></g></symbol></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="g-tunnel" viewBox="0 0 18 18"><path d="M3 15V9a6 6 0 0 1 12 0v6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6.5 15v-5a2.5 2.5 0 0 1 5 0v5" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol><symbol id="g-mic" viewBox="0 0 18 18"><rect x="6.5" y="2" width="5" height="9" rx="2.5" fill="currentColor"/><path d="M4 8.5a5 5 0 0 0 10 0M9 13.5V16M6.5 16h5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></symbol><symbol id="g-jar" viewBox="0 0 18 18"><rect x="3.5" y="3.5" width="11" height="12.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="6.5" y="2" width="5" height="3" rx="1" fill="currentColor"/><path d="M6.5 9h5M6.5 12h3.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></symbol><symbol id="g-timer" viewBox="0 0 18 18"><circle cx="9" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9 10V6.5M7 2h4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol><symbol id="g-key" viewBox="0 0 18 18"><circle cx="6" cy="9" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9.5 9H16M13.5 9v2.5M15.5 9v2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol><symbol id="g-shelf" viewBox="0 0 18 18"><path d="M2.5 10.5h3.5l1.2 2h3.6l1.2-2h3.5V15h-13z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M9 3v6M6.5 6.5 9 9l2.5-2.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="g-cal" viewBox="0 0 18 18"><rect x="2.5" y="3.5" width="13" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M2.5 7.5h13M6 2v3M12 2v3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol><symbol id="g-cloud" viewBox="0 0 18 18"><path d="M5 13.5a3 3 0 0 1-.3-6 4.2 4.2 0 0 1 8.1-.9A3.2 3.2 0 0 1 13 13.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol><symbol id="g-chip" viewBox="0 0 18 18"><rect x="4.5" y="4.5" width="9" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M7 2v2.5M11 2v2.5M7 13.5V16M11 13.5V16M2 7h2.5M2 11h2.5M13.5 7H16M13.5 11H16" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></symbol><symbol id="g-rec" viewBox="0 0 18 18"><circle cx="9" cy="9" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="9" cy="9" r="3" fill="currentColor"/></symbol><symbol id="g-battery" viewBox="0 0 18 18"><rect x="1.5" y="5.5" width="13" height="7" rx="2" fill="none" stroke="currentColor" stroke-width="1.3"/><rect x="3" y="7" width="8" height="4" rx="1" fill="currentColor"/><path d="M16 8v2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol><symbol id="g-airwifi" viewBox="0 0 18 18"><path d="M2 7.5a10 10 0 0 1 14 0M4.5 10a6.5 6.5 0 0 1 9 0M7 12.5a3 3 0 0 1 4 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="9" cy="14.8" r="1" fill="currentColor"/></symbol><symbol id="g-cc" viewBox="0 0 18 18"><rect x="2" y="3.5" width="14" height="4.5" rx="2.25" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="13.75" cy="5.75" r="1.4" fill="currentColor"/><rect x="2" y="10" width="14" height="4.5" rx="2.25" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="4.25" cy="12.25" r="1.4" fill="currentColor"/></symbol></defs></svg>
+  <div class="stage dm" id="demo">
+    <div class="bx-mount dm-mount">
+      <span class="bx-screw"></span><span class="bx-screw"></span><span class="bx-screw"></span><span class="bx-screw"></span>
+      <div class="dm-scroll">
+        <div class="dm-bar">
+          <div class="dm-in" role="group" aria-label="Sample MacBook menu bar">
+            <span class="dm-menus" aria-hidden="true"><span class="cc-apple"></span><strong>Finder</strong><span>File</span><span>Edit</span><span>View</span><span>Go</span><span>Window</span><span>Help</span></span>
+            <span class="dm-notch" aria-hidden="true"></span>
+            <div class="dm-icons"></div>
+          </div>
+        </div>
+      </div>
+      <p class="dm-swipe" aria-hidden="true">Swipe the menu bar to see the rest of it.</p>
+      <div class="dm-status">
+        <p class="cc-count" id="dm-count" aria-live="polite">3 icons hidden behind the notch</p>
+        <p class="dm-log" id="dm-log" aria-live="polite">Three icons don’t fit beside the notch. Open one from the Coat Check menu.</p>
+      </div>
+      <div class="dm-grid">
+        <div class="dm-apps">
+          <h2 id="apps-title">Sample menu bar apps</h2>
+          <p>Turn apps on and off. A new icon joins the menu bar at the left end, next to the notch, so it’s the first to disappear.</p>
+          <div class="dm-chips" role="group" aria-label="Sample apps"></div>
+          <p class="dm-legend"><span class="dm-led on"></span>In the menu bar <span class="dm-led hid"></span>Hidden by the notch</p>
+          <button class="bx-btn sec dm-reset" type="button">Reset the demo</button>
+        </div>
+        <div class="dm-panel">
+          <div class="pop light" style="--acc:#c4366f" id="dm-menu"><div class="menuwrap"><div class="mcard"><div class="fas"><div class="fh"><span class="np"><i></i>ICONS</span><span class="ts" id="dm-shown">12 in the menu bar</span></div><svg viewBox="0 0 312 104" role="img" aria-label="Menu bar space meter, full: the icons need 109 percent of the space"><defs><clipPath id="dm-clip"><rect x="3" y="3" width="306" height="98" rx="4"></rect></clipPath></defs><rect x="1.5" y="1.5" width="309" height="101" rx="5.5" fill="url(#chrome)"></rect><rect x="3" y="3" width="306" height="98" rx="4" fill="url(#face)"></rect><g clip-path="url(#dm-clip)"><path d="M74.03 57.12A118 118 0 0 1 237.97 57.12" fill="none" stroke="#1d1d1d" stroke-width="1"></path><path d="M217.45 38.92A120 120 0 0 1 239.36 55.68" fill="none" stroke="#d1381f" stroke-width="3.2"></path><line x1="74.03" y1="57.12" x2="69.17" y2="52.08" stroke="#1d1d1d" stroke-width="1.4"></line><line x1="82.54" y1="49.65" x2="80.05" y2="46.52" stroke="#1d1d1d" stroke-width="0.8"></line><line x1="91.73" y1="43.04" x2="89.55" y2="39.68" stroke="#1d1d1d" stroke-width="0.8"></line><line x1="101.51" y1="37.33" x2="99.67" y2="33.78" stroke="#1d1d1d" stroke-width="0.8"></line><line x1="111.8" y1="32.59" x2="109.17" y2="26.1" stroke="#1d1d1d" stroke-width="1.4"></line><line x1="122.49" y1="28.86" x2="121.35" y2="25.02" stroke="#1d1d1d" stroke-width="0.8"></line><line x1="133.48" y1="26.17" x2="132.72" y2="22.24" stroke="#1d1d1d" stroke-width="0.8"></line><line x1="144.69" y1="24.54" x2="144.31" y2="20.56" stroke="#1d1d1d" stroke-width="0.8"></line><line x1="156" y1="24" x2="156" y2="17" stroke="#1d1d1d" stroke-width="1.4"></line><line x1="167.31" y1="24.54" x2="167.69" y2="20.56" stroke="#1d1d1d" stroke-width="0.8"></line><line x1="178.52" y1="26.17" x2="179.28" y2="22.24" stroke="#1d1d1d" stroke-width="0.8"></line><line x1="189.51" y1="28.86" x2="190.65" y2="25.02" stroke="#1d1d1d" stroke-width="0.8"></line><line x1="200.2" y1="32.59" x2="202.83" y2="26.1" stroke="#1d1d1d" stroke-width="1.4"></line><line x1="210.49" y1="37.33" x2="212.33" y2="33.78" stroke="#1d1d1d" stroke-width="0.8"></line><line x1="220.27" y1="43.04" x2="222.45" y2="39.68" stroke="#d1381f" stroke-width="0.8"></line><line x1="229.46" y1="49.65" x2="231.95" y2="46.52" stroke="#d1381f" stroke-width="0.8"></line><line x1="237.97" y1="57.12" x2="242.83" y2="52.08" stroke="#d1381f" stroke-width="1.4"></line><text x="63.61" y="49.73" text-anchor="middle" font-family="Barlow Semi Condensed, sans-serif" font-weight="600" font-size="10.5" fill="#1d1d1d">0</text><text x="106.18" y="22.08" text-anchor="middle" font-family="Barlow Semi Condensed, sans-serif" font-weight="600" font-size="10.5" fill="#1d1d1d">25</text><text x="156" y="12.4" text-anchor="middle" font-family="Barlow Semi Condensed, sans-serif" font-weight="600" font-size="10.5" fill="#1d1d1d">50</text><text x="205.82" y="22.08" text-anchor="middle" font-family="Barlow Semi Condensed, sans-serif" font-weight="600" font-size="10.5" fill="#1d1d1d">75</text><text x="248.39" y="49.73" text-anchor="middle" font-family="Barlow Semi Condensed, sans-serif" font-weight="600" font-size="10.5" fill="#d1381f">100</text><text x="156" y="82" text-anchor="middle" font-family="Barlow Semi Condensed, sans-serif" font-weight="300" font-size="20" letter-spacing="3" fill="#1d1d1d" opacity=".85">% USED</text><line class="dm-needle" x1="156" y1="142" x2="156" y2="15" stroke="#1d1d1d" stroke-width="1.5" stroke-linecap="round"></line><ellipse cx="156" cy="106" rx="49.92" ry="14" fill="#1b1b1b" opacity="0.8"></ellipse><rect x="3" y="3" width="306" height="14" fill="#fff" opacity="0.18"></rect></g><circle cx="11" cy="11" r="3" fill="#1b1b1b" opacity=".75"></circle></svg><div class="labs"><span class="lo">Space before the notch</span><span class="ls">Menu bar</span></div></div><div class="verdict"><span class="led-l ca" id="dm-led">3 hidden</span><b id="dm-title">3 icons hidden by the notch</b><p>Click one to open it in place. Apps with menus open right here.</p></div></div><div class="nmenu" id="dm-list"></div></div></div>
+          <div class="dm-closed" id="dm-closed" hidden><p>The Coat Check menu is closed.</p><button class="bx-btn sec" type="button" data-reopen>Open Coat Check</button></div>
+        </div>
+      </div>
+      <div class="dm-drop" id="dm-drop" hidden></div>
+    </div>
+  </div>
+  <p class="dm-caption">A web demo with sample data. Apart from Coat Check’s sibling apps, the apps are made up. The demo runs in this tab: it doesn’t read your Mac, and nothing you do in it is saved.</p>
+  <div class="bx-cta dm-cta">
+    <a class="bx-btn" href="{{download_url}}">Download free for Mac <span aria-hidden="true">↓</span></a>
+    <pre class="brew bx-code"><code>brew install --cask coreyhaines31/tap/coatcheck</code></pre>
+  </div>
+</section>
+
+<section class="wrap dm-explain" aria-labelledby="explain-title">
+  <h2 id="explain-title">What the demo shows</h2>
+  <div class="dm-cards">
+    <article class="bx-card"><h3>The notch hides, it doesn’t warn</h3><p>On a MacBook, menu bar icons only fit in the strip right of the notch. An icon that doesn’t fit vanishes, even though its app keeps running. macOS 14 to 26 give no sign.</p></article>
+    <article class="bx-card"><h3>The gauge shows how full it is</h3><p>Coat Check measures how much of that strip your icons need. Past 85 percent the needle is in the red. Over 100, some icons are behind the notch, and the count says how many.</p></article>
+    <article class="bx-card"><h3>Every icon is one click away</h3><p>Hidden icons come first in the menu. Apps that share their menu open it right there. The rest open in place, as if you’d clicked the icon itself.</p></article>
+  </div>
+</section>
+
+{{get_coatcheck}}
+
+<script>
+  // The demo runs on sample data in this tab only: no storage, no requests.
+  (() => {
+    // Points on a 16-inch MacBook Pro: icons fit between the notch's right edge and the screen's.
+    const SCREEN = 1728, CLEAR = 956, NOTCH = 772, CROP = 622, ROOM = SCREEN - CLEAR;
+    const fixed = [
+      {id: 'clock', w: 98, text: 'Fri 9:41 AM'},
+      {id: 'cc', w: 36, glyph: 'g-cc'},
+      {id: 'battery', w: 40, glyph: 'g-battery', name: 'Battery', detail: '84%', menu: ['~Battery 84%', '~Power Source: Battery', '-', 'Battery Settings…']},
+      {id: 'wifi', w: 34, glyph: 'g-airwifi', name: 'Wi-Fi', detail: 'Example-5G', menu: ['~Example-5G', 'Other Networks', '-', 'Wi-Fi Settings…']},
+      {id: 'coat', w: 34, glyph: 'g-coat', self: true},
+    ];
+    const apps = [
+      {id: 'midnight-oil', w: 34, on: true, glyph: 'g-oil', name: 'Midnight Oil', detail: 'Awake until 11:58 PM', menu: ['Keep Awake for 1 Hour', 'Keep Awake Until 5:00 PM', 'Keep Awake Indefinitely', '-', 'Settings…']},
+      {id: 'fuel-gauge', w: 34, on: true, glyph: 'g-fuel', name: 'Fuel Gauge', detail: '62% left', menu: ['~62% left until reset', 'Open Fuel Gauge', '-', 'Settings…']},
+      {id: 'disk-forecast', w: 34, on: true, glyph: 'g-disk', name: 'Disk Forecast', detail: '41 days of space left', menu: ['~Full in about 41 days', 'Open Disk Forecast', '-', 'Settings…']},
+      {id: 'tunnelbird', w: 34, on: true, glyph: 'g-tunnel', tile: ['T', '#2f7d6d'], name: 'Tunnelbird', detail: 'Connected', menu: ['~Connected to Example Office', 'Disconnect', 'Switch Location…', '-', 'Settings…']},
+      {id: 'nextup', w: 112, on: true, glyph: 'g-cal', text: 'Standup · 10:00', tile: ['N', '#d9534f'], name: 'Nextup', detail: 'Standup in 18 min', menu: ['~Standup, 10:00 to 10:15', 'Join Call', 'Open Calendar', '-', 'Settings…']},
+      {id: 'clipjar', w: 34, on: true, glyph: 'g-jar', tile: ['C', '#b8862b'], name: 'Clipjar', detail: '24 clips', menu: ['Paste “Q4 plan draft”', 'Paste “meet.example.com/standup”', '-', 'Clear History']},
+      {id: 'drizzle', w: 58, on: true, glyph: 'g-cloud', text: '61°', tile: ['D', '#4a7fd4'], name: 'Drizzle', detail: 'Light rain', inplace: ['~61°, light rain in Example City', '~High 64°, low 52°', '-', 'Open Drizzle']},
+      {id: 'thermo', w: 60, on: true, glyph: 'g-chip', text: '12%', tile: ['T', '#6b6e73'], name: 'Thermo', detail: 'CPU 12%', inplace: ['~CPU 12%', '~Memory 9.1 of 16 GB', '~Fan 1,820 rpm', '-', 'Open Activity Monitor']},
+      {id: 'tomatillo', w: 64, on: true, glyph: 'g-timer', text: '24:12', tile: ['T', '#5c9a3a'], name: 'Tomatillo', detail: 'Focus, 24:12 left', menu: ['~Focus, 24:12 left', 'Pause', 'Skip to Break', '-', 'Settings…']},
+      {id: 'keyhole', w: 34, on: true, glyph: 'g-key', tile: ['K', '#3a3f9a'], name: 'Keyhole', detail: 'Locked', menu: ['Unlock Keyhole', 'Quick Access', '-', 'Settings…']},
+      {id: 'hushmic', w: 34, on: true, glyph: 'g-mic', tile: ['H', '#c2410c'], name: 'Hushmic', detail: 'Mic is live', inplace: ['~Your mic is live', 'Mute Microphone', '-', 'Hushmic Settings…']},
+      {id: 'shelfie', w: 34, on: true, glyph: 'g-shelf', tile: ['S', '#7a4fb3'], name: 'Shelfie', detail: 'Shelf is empty', inplace: ['~Drop files here to hold them', '-', 'Open Shelf']},
+      {id: 'snapreel', w: 34, on: true, glyph: 'g-rec', tile: ['S', '#b83a5a'], name: 'Snapreel', detail: 'Ready to record', inplace: ['Record Screen', 'Record Window', 'Record Selection']},
+      {id: 'spare', w: 34, on: false, glyph: 'g-spare', name: 'Spare', detail: 'Safari is using 31% CPU', menu: ['~Safari: 31% CPU', 'Open Spare', '-', 'Settings…']},
+      {id: 'green-room', w: 34, on: false, glyph: 'g-green', name: 'Green Room', detail: 'Camera and mic ready', menu: ['~Camera ready', '~Mic ready', 'Run a Check', '-', 'Settings…']},
+      {id: 'on-hand', w: 34, on: false, glyph: 'g-hand', name: 'On Hand', detail: '12 clips', menu: ['Open Clipboard History', '-', 'Settings…']},
+      {id: 'wifi-or-isp', w: 34, on: false, glyph: 'g-wifi', name: 'WiFi or ISP', detail: 'Both look fine', menu: ['~Wi-Fi: fast', '~Internet: OK', 'Test Again', '-', 'Settings…']},
+    ];
+    const byId = Object.fromEntries([...fixed, ...apps].map((item) => [item.id, item]));
+    const start = apps.filter((app) => app.on).map((app) => app.id);
+    let order = [...start];
+
+    const root = document.getElementById('demo');
+    const icons = root.querySelector('.dm-icons');
+    const chips = root.querySelector('.dm-chips');
+    const list = document.getElementById('dm-list');
+    const menu = document.getElementById('dm-menu');
+    const closed = document.getElementById('dm-closed');
+    const drop = document.getElementById('dm-drop');
+    const log = document.getElementById('dm-log');
+    const needle = root.querySelector('.dm-needle');
+    const meter = needle.closest('svg');
+    const glyph = (id) => `<svg viewBox="0 0 18 18" aria-hidden="true"><use href="#${id}"></use></svg>`;
+    const plural = (n) => (n === 1 ? '1 icon' : `${n} icons`);
+
+    // Menu bar: one button per icon, positioned in points and moved as icons come and go.
+    for (const item of [...fixed, ...apps]) {
+      const el = document.createElement(item.id === 'clock' || item.id === 'cc' ? 'span' : 'button');
+      el.className = 'dm-ico' + (item.self ? ' coat is-active' : '') + (item.on === false ? ' is-hidden' : '');
+      el.style.setProperty('--w', item.w);
+      el.style.setProperty('--x', NOTCH + 20 - CROP);
+      el.innerHTML = (item.glyph ? glyph(item.glyph) : '') + (item.text ? `<span>${item.text}</span>` : '');
+      if (el.tagName === 'BUTTON') {
+        el.type = 'button';
+        el.setAttribute('aria-label', item.self ? 'Coat Check' : item.name);
+        if (item.self) el.setAttribute('aria-expanded', 'true');
+      } else {
+        el.setAttribute('aria-hidden', 'true');
+      }
+      el.dataset.id = item.id;
+      item.el = el;
+      icons.append(el);
+    }
+    for (const app of apps) {
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'dm-chip';
+      chip.dataset.id = app.id;
+      chip.innerHTML = glyph(app.glyph) + `<span>${app.name}</span><i aria-hidden="true"></i>`;
+      app.chip = chip;
+      chips.append(chip);
+    }
+
+    // Icons fill from the right edge leftward; once one doesn't fit, it and every icon left of it are hidden.
+    const layout = () => {
+      const items = [...fixed, ...order.map((id) => byId[id])];
+      let x = SCREEN, full = false, total = 0;
+      for (const item of items) {
+        x -= item.w;
+        total += item.w;
+        item.x = x;
+        item.hidden = full = full || x < CLEAR;
+      }
+      return {items, fraction: total / ROOM};
+    };
+
+    const rowHTML = (item) => {
+      const icon = item.tile
+        ? `<span class="ico" style="background:${item.tile[1]};color:#fff;border-color:transparent">${item.tile[0]}</span>`
+        : `<svg viewBox="0 0 18 18" width="16" height="16"><use href="#${item.glyph}"></use></svg>`;
+      const sub = item.menu
+        ? `<div class="sub" id="sub-${item.id}" aria-label="${item.name} menu">${item.menu.map((entry) => entry === '-' ? '<hr>'
+          : entry.startsWith('~') ? `<span class="sub-row is-disabled">${entry.slice(1)}</span>` : `<span class="sub-row" role="button" tabindex="0">${entry}</span>`).join('')}</div>`
+        : '';
+      const popup = item.menu ? ` aria-haspopup="true" aria-expanded="false" aria-controls="sub-${item.id}"` : '';
+      return `<div class="ni${item.menu ? ' has-sub' : ''}" role="button" tabindex="0" data-id="${item.id}"${popup}><span class="nico">${icon}</span>`
+        + `<span class="nt">${item.name}<small>${item.detail}</small></span><span class="nk">${item.menu ? '<span class="sa">›</span>' : ''}</span>${sub}</div>`;
+    };
+
+    const render = () => {
+      const {items, fraction} = layout();
+      const listed = items.filter((item) => item.name).reverse();
+      const hidden = listed.filter((item) => item.hidden);
+      const shown = listed.filter((item) => !item.hidden);
+      for (const item of [...fixed, ...apps]) {
+        const on = !('on' in item) || order.includes(item.id);
+        // Hidden icons slide in under the notch and fade; icons that quit fade where they were.
+        const x = on ? Math.max(item.x, NOTCH + 20) : parseFloat(item.el.style.getPropertyValue('--x')) + CROP;
+        item.el.style.setProperty('--x', x - CROP);
+        item.el.classList.toggle('is-hidden', !on || item.hidden);
+        if (item.el.tagName === 'BUTTON') item.el.tabIndex = on && !item.hidden ? 0 : -1;
+        if (item.chip) {
+          item.chip.setAttribute('aria-pressed', String(on));
+          item.chip.classList.toggle('is-behind', on && item.hidden);
+          item.chip.title = !on ? 'Not running' : item.hidden ? 'Hidden by the notch' : 'In the menu bar';
+        }
+      }
+      const percent = Math.round(fraction * 100);
+      const angle = (Math.min(fraction, 1.02) - 0.5) / 0.5 * 44;
+      needle.style.transform = `rotate(${angle.toFixed(2)}deg)`;
+      meter.setAttribute('aria-label', `Menu bar space meter, ${percent > 100 ? `full: the icons need ${percent} percent of the space` : `${percent} percent used`}`);
+      document.getElementById('dm-shown').textContent = `${shown.length} in the menu bar`;
+      const led = document.getElementById('dm-led');
+      led.className = 'led-l ' + (hidden.length ? 'ca' : 'go');
+      led.textContent = hidden.length ? `${hidden.length} hidden` : 'All fit';
+      document.getElementById('dm-title').textContent = hidden.length ? `${plural(hidden.length)} hidden by the notch` : 'Every icon fits in the menu bar';
+      document.getElementById('dm-count').textContent = hidden.length ? `${plural(hidden.length)} hidden behind the notch` : 'Every icon fits beside the notch';
+      const settings = ['Settings…|⌘,', 'Check for Updates…|', 'Quit Coat Check|⌘Q'].map((entry) => {
+        const [name, key] = entry.split('|');
+        return `<div class="ni" role="button" tabindex="0" data-action="${name}"><span class="nico"></span><span class="nt">${name}</span><span class="nk">${key}</span></div>`;
+      }).join('');
+      list.innerHTML = (hidden.length ? `<div class="nh">No room in the menu bar</div>${hidden.map(rowHTML).join('')}<hr>` : '')
+        + `<div class="nh">In the menu bar</div>${shown.map(rowHTML).join('')}<hr>${settings}`;
+      return hidden.length;
+    };
+
+    const say = (text) => { log.textContent = text; };
+    const closeDrop = () => {
+      drop.hidden = true;
+      root.querySelectorAll('.dm-ico.is-pressed').forEach((el) => el.classList.remove('is-pressed'));
+    };
+
+    // Opening in place: the app's own menu drops from where its icon sits, under the notch if it's hidden.
+    const openInPlace = (item, viaCoatCheck) => {
+      closeDrop();
+      const entries = item.menu || item.inplace;
+      drop.innerHTML = `<p class="dm-drop-head">${item.name}</p>` + entries.map((entry) => entry === '-' ? '<hr>'
+        : entry.startsWith('~') ? `<span class="sub-row is-disabled">${entry.slice(1)}</span>`
+        : `<button class="sub-row" type="button" data-app="${item.id}">${entry}</button>`).join('')
+        + (viaCoatCheck ? `<p class="dm-drop-note">Opened in place by Coat Check</p>` : '');
+      drop.hidden = false;
+      const anchor = item.hidden ? root.querySelector('.dm-notch') : item.el;
+      item.el.classList.add('is-pressed');
+      const box = root.getBoundingClientRect();
+      const at = anchor.getBoundingClientRect();
+      const left = item.hidden ? at.right - box.left - drop.offsetWidth : at.left - box.left;
+      drop.style.left = `${Math.max(12, Math.min(left, box.width - drop.offsetWidth - 12))}px`;
+      drop.style.top = `${at.bottom - box.top + 6}px`;
+      drop.querySelector('button')?.focus({preventScroll: true});
+      if (viaCoatCheck) {
+        // On a phone the menu bar is far above the Coat Check menu; bring the opened menu into view.
+        const top = drop.getBoundingClientRect().top;
+        if (top < 0) window.scrollBy({top: top - 80, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+        say(item.hidden
+          ? `Coat Check clicked ${item.name}’s icon behind the notch, so ${item.name}’s own menu opened in place.`
+          : `Coat Check clicked ${item.name}’s icon, so its own menu opened in place.`);
+      }
+    };
+
+    const toggleApp = (id) => {
+      const app = byId[id];
+      const before = layout().items.filter((item) => item.hidden).length;
+      if (order.includes(id)) {
+        order = order.filter((other) => other !== id);
+        const back = before - (byId[id].hidden ? 1 : 0) - render();
+        say(`${app.name} quit and its icon left the menu bar.` + (back > 0 ? ` That made room: ${plural(back)} came back out from behind the notch.` : ''));
+      } else {
+        order.push(id);
+        // Start the new icon under the notch so it slides out into its place.
+        app.el.style.setProperty('--x', NOTCH + 20 - CROP);
+        app.el.getBoundingClientRect();
+        render();
+        say(app.hidden
+          ? `${app.name} opened, but its icon has no room beside the notch, so it’s hidden. Find it under “No room in the menu bar”.`
+          : `${app.name} opened and its icon joined the menu bar at the left end, next to the notch.`);
+      }
+      closeDrop();
+    };
+
+    const setMenuOpen = (open) => {
+      menu.hidden = !open;
+      closed.hidden = open;
+      byId.coat.el.classList.toggle('is-active', open);
+      byId.coat.el.setAttribute('aria-expanded', String(open));
+    };
+
+    const setSub = (row, open) => {
+      row.classList.toggle('is-open', open);
+      row.setAttribute('aria-expanded', String(open));
+    };
+
+    chips.addEventListener('click', (event) => {
+      const chip = event.target.closest('.dm-chip');
+      if (chip) toggleApp(chip.dataset.id);
+    });
+    root.querySelector('.dm-reset').addEventListener('click', () => {
+      order = [...start];
+      render();
+      closeDrop();
+      setMenuOpen(true);
+      say('Back to the start: three icons don’t fit beside the notch.');
+    });
+    icons.addEventListener('click', (event) => {
+      const el = event.target.closest('button.dm-ico');
+      if (!el) return;
+      const item = byId[el.dataset.id];
+      if (item.self) {
+        closeDrop();
+        setMenuOpen(menu.hidden);
+        return;
+      }
+      const open = !drop.hidden && el.classList.contains('is-pressed');
+      if (open) closeDrop(); else openInPlace(item, false);
+    });
+    closed.addEventListener('click', (event) => {
+      if (event.target.closest('[data-reopen]')) setMenuOpen(true);
+    });
+
+    // The Coat Check menu: rows with a menu open it beside them; the rest open in place.
+    list.addEventListener('click', (event) => {
+      const row = event.target.closest('.ni');
+      if (!row) return;
+      if (row.dataset.action) {
+        say({
+          'Settings…': 'In the app, this opens Coat Check’s settings.',
+          'Check for Updates…': 'In the app, this checks for a new version of Coat Check.',
+          'Quit Coat Check': 'In the app, this quits Coat Check. The demo keeps running.',
+        }[row.dataset.action]);
+        return;
+      }
+      const item = byId[row.dataset.id];
+      if (!item.menu) {
+        openInPlace(item, true);
+        return;
+      }
+      const choice = event.target.closest('.sub-row');
+      if (choice) {
+        if (choice.classList.contains('is-disabled')) return;
+        setSub(row, false);
+        say(`Coat Check chose “${choice.textContent}” in ${item.name}’s own menu. In the app, ${item.name} does it. Here it’s sample data.`);
+        return;
+      }
+      if (event.target.closest('.sub')) return;
+      const open = !row.classList.contains('is-open');
+      list.querySelectorAll('.has-sub').forEach((other) => setSub(other, false));
+      setSub(row, open);
+    });
+    list.addEventListener('keydown', (event) => {
+      const row = event.target.closest('.ni');
+      if (!row) return;
+      if (event.target.matches('.sub-row') && ['Enter', ' '].includes(event.key)) {
+        event.preventDefault();
+        event.target.click();
+        row.focus();
+        return;
+      }
+      if (['Enter', ' '].includes(event.key) || (row.classList.contains('has-sub') && ['ArrowLeft', 'ArrowRight'].includes(event.key))) {
+        event.preventDefault();
+        row.click();
+      } else if (event.key === 'Escape') {
+        setSub(row, false);
+      }
+    });
+    list.addEventListener('mouseover', (event) => {
+      const row = event.target.closest('.has-sub');
+      if (row && !row.classList.contains('is-open')) row.setAttribute('aria-expanded', 'true');
+    });
+    list.addEventListener('mouseout', (event) => {
+      const row = event.target.closest('.has-sub');
+      if (row && !row.contains(event.relatedTarget)) row.setAttribute('aria-expanded', String(row.classList.contains('is-open')));
+    });
+    drop.addEventListener('click', (event) => {
+      const choice = event.target.closest('button.sub-row');
+      if (!choice) return;
+      const item = byId[choice.dataset.app];
+      closeDrop();
+      say(`${item.name}: “${choice.textContent}”. In the app, ${item.name} does it. Here it’s sample data.`);
+    });
+    document.addEventListener('click', (event) => {
+      if (!drop.hidden && !drop.contains(event.target) && !event.target.closest('button.dm-ico, .ni:not(.has-sub)')) closeDrop();
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape') return;
+      closeDrop();
+      list.querySelectorAll('.has-sub.is-open').forEach((row) => setSub(row, false));
+    });
+
+    render();
+    // On a narrow screen the bar scrolls; start with the notch in view, since that's where icons vanish.
+    const scroller = root.querySelector('.dm-scroll');
+    const unit = scroller.scrollWidth / (SCREEN - CROP);
+    scroller.scrollLeft = (NOTCH - CROP - 40) * unit;
+  })();
+</script>

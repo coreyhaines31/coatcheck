@@ -1,0 +1,24 @@
+# Coat Check
+
+> Coat Check is a free, open-source (MIT) macOS menu bar app for MacBooks with a notch. It lists every menu bar icon, including the ones the notch hides, and opens their menus. macOS 14 to 26, Apple silicon. Needs Accessibility access only. No account, no telemetry.
+
+Install: download the DMG from https://coatcheckformac.com/#get or run `brew install --cask coreyhaines31/tap/coatcheck`.
+
+## Main pages
+
+- [Home](https://coatcheckformac.com/): what Coat Check does, how it works, privacy, requirements, FAQ
+- [Live demo](https://coatcheckformac.com/demo/): an interactive web copy of a notched MacBook menu bar and the Coat Check menu, on sample data. Add icons, watch the notch hide them, and open hidden icons in place.
+- [Source code](https://github.com/coreyhaines31/coatcheck): the app, its `coatcheck` command-line tool, and this site
+
+## Guides
+
+- [Mac menu bar guides](https://coatcheckformac.com/guides/)
+- [The MacBook notch is hiding your menu bar icons](https://coatcheckformac.com/guides/macbook-notch-menu-bar/)
+- [How to hide the menu bar on Mac](https://coatcheckformac.com/guides/hide-menu-bar-mac/)
+- [How to customize the Mac menu bar](https://coatcheckformac.com/guides/customize-mac-menu-bar/)
+- [Menu bar disappeared on your Mac?](https://coatcheckformac.com/guides/menu-bar-disappeared-mac/)
+- [The best free Mac menu bar apps](https://coatcheckformac.com/guides/best-mac-menu-bar-apps/)
+
+## Comparisons
+
+- [Mac menu bar managers compared](https://coatcheckformac.com/alternatives/): Bartender, Ice, Thaw, Hidden Bar, Vanilla, Dozer, Barbee
