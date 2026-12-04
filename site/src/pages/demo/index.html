@@ -167,7 +167,7 @@
         : `<svg viewBox="0 0 18 18" width="16" height="16"><use href="#${item.glyph}"></use></svg>`;
       const sub = item.menu
         ? `<div class="sub" id="sub-${item.id}" aria-label="${item.name} menu">${item.menu.map((entry) => entry === '-' ? '<hr>'
-          : entry.startsWith('~') ? `<span class="sub-row is-disabled">${entry.slice(1)}</span>` : `<span class="sub-row">${entry}</span>`).join('')}</div>`
+          : entry.startsWith('~') ? `<span class="sub-row is-disabled">${entry.slice(1)}</span>` : `<span class="sub-row" role="button" tabindex="0">${entry}</span>`).join('')}</div>`
         : '';
       const popup = item.menu ? ` aria-haspopup="true" aria-expanded="false" aria-controls="sub-${item.id}"` : '';
       return `<div class="ni${item.menu ? ' has-sub' : ''}" role="button" tabindex="0" data-id="${item.id}"${popup}><span class="nico">${icon}</span>`
@@ -335,6 +335,12 @@
     list.addEventListener('keydown', (event) => {
       const row = event.target.closest('.ni');
       if (!row) return;
+      if (event.target.matches('.sub-row') && ['Enter', ' '].includes(event.key)) {
+        event.preventDefault();
+        event.target.click();
+        row.focus();
+        return;
+      }
       if (['Enter', ' '].includes(event.key) || (row.classList.contains('has-sub') && ['ArrowLeft', 'ArrowRight'].includes(event.key))) {
         event.preventDefault();
         row.click();
