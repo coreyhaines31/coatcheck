@@ -362,3 +362,72 @@ kbd {padding: 1px 6px; border-radius: 4px; background: var(--bx-field); box-shad
   .compare-wrap table {min-width: 46rem}
   .compare-wrap tbody th {width: 8.5rem}
 }
+
+/* Live demo: a notched MacBook menu bar and the Coat Check menu on sample data. The bar is laid out in points
+   (622 to 1728 of a 16-inch MacBook Pro); --u is one point. */
+.demo-head {display: grid; gap: 14px; padding-block: clamp(20px, 4vw, 40px) 28px}
+.demo-head h1 {max-width: 20ch; font-family: var(--bx-display); font-weight: 600; font-size: clamp(36px, 5vw, 56px); line-height: 1}
+.demo-head .lede {max-width: 44rem; font-size: 19px; line-height: 1.55; color: var(--bx-ink2)}
+.dm {position: relative}
+.dm-mount {padding: 30px clamp(12px, 3vw, 28px) 28px; gap: 0; justify-items: stretch}
+.dm-scroll {overflow-x: auto; padding-bottom: 6px; border-radius: 6px; scrollbar-width: thin; scrollbar-color: #555 transparent}
+.dm-bar {min-width: 820px; container-type: inline-size}
+.dm-in {--u: calc(100cqw / 1106); position: relative; height: calc(37 * var(--u)); overflow: hidden; background: #232325; box-shadow: inset 0 -1px 0 rgba(255,255,255,.06); color: #e8e8ea; font: 500 calc(13.5 * var(--u))/1 -apple-system, BlinkMacSystemFont, system-ui, sans-serif}
+.dm-menus {position: absolute; inset: 0 auto 0 0; width: calc(136 * var(--u)); display: flex; justify-content: flex-end; align-items: center; gap: calc(18 * var(--u)); white-space: nowrap; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 55%)}
+.dm-menus strong {font-weight: 650}
+.dm-notch {position: absolute; z-index: 3; top: 0; left: calc(150 * var(--u)); width: calc(184 * var(--u)); height: calc(32 * var(--u)); background: #000; border-radius: 0 0 calc(10 * var(--u)) calc(10 * var(--u))}
+.dm-ico {position: absolute; z-index: 1; top: calc(4 * var(--u)); left: calc(var(--x) * var(--u)); width: calc(var(--w) * var(--u)); height: calc(29 * var(--u)); display: flex; align-items: center; justify-content: center; gap: calc(5 * var(--u)); padding: 0; border: 0; border-radius: calc(6 * var(--u)); background: none; color: inherit; font: inherit; white-space: nowrap; cursor: default; transition: left .55s cubic-bezier(.3,.8,.3,1), opacity .4s ease, transform .55s ease}
+.dm-ico svg {flex: none; width: calc(16 * var(--u)); height: calc(16 * var(--u))}
+.dm-ico[data-id="coat"] svg {width: calc(18 * var(--u)); height: calc(18 * var(--u))}
+button.dm-ico:hover, .dm-ico.is-active, .dm-ico.is-pressed {background: rgba(255,255,255,.2)}
+.dm-ico:focus-visible {outline: 2px solid var(--bx-accent); outline-offset: -2px}
+.dm-ico.is-hidden {opacity: 0; transform: scale(.6); pointer-events: none}
+.dm-swipe {display: none; margin-top: 8px; font-size: 12.5px; color: #8f9192; text-align: center}
+@media (max-width: 900px) {.dm-swipe {display: block}}
+.dm-status {display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 14px 0 22px}
+.dm-status .cc-count {margin: 0}
+.dm-log {flex: 1 1 20rem; font-size: 14px; line-height: 1.45; color: #c4c5c7}
+.dm-grid {display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 28px; align-items: start}
+.dm-apps {display: grid; gap: 12px; align-content: start; padding: 20px; border-radius: 10px; background: #232325; border: 1px solid #333436; color: #a9abad}
+.dm-apps h2 {font: 600 13px/1 var(--bx-display-caps); letter-spacing: .2em; text-transform: uppercase; color: #f0f0f0}
+.dm-apps p {font-size: 15px; line-height: 1.5}
+.dm-chips {display: flex; flex-wrap: wrap; gap: 8px}
+.dm-chip {display: inline-flex; align-items: center; gap: 8px; padding: 8px 11px; border: 1px solid #38393b; border-radius: 6px; background: #161617; color: #8f9192; font: 500 14px/1 var(--bx-body); cursor: pointer; transition: background .2s, color .2s}
+.dm-chip svg {width: 16px; height: 16px}
+.dm-chip i, .dm-led {width: 7px; height: 7px; border-radius: 50%; background: #4a4b4d; box-shadow: inset 0 -1px 1px rgba(0,0,0,.4)}
+.dm-chip:hover {color: #e6e7e8}
+.dm-chip:focus-visible {outline: 2px solid var(--bx-accent); outline-offset: 2px}
+.dm-chip[aria-pressed="true"] {background: #2c2c2e; color: #f0f0f0}
+.dm-chip[aria-pressed="true"] i, .dm-led.on {background: #3ec46d; box-shadow: 0 0 6px #3ec46d}
+.dm-chip.is-behind i, .dm-led.hid {background: #f0a32a; box-shadow: 0 0 6px #f0a32a}
+.dm-legend {display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font-size: 13px !important; color: #8f9192}
+.dm-legend .dm-led.hid {margin-left: 10px}
+.dm-reset {justify-self: start; padding: 9px 14px; font-size: 14px}
+.dm-panel .pop {width: 340px; max-width: 100%}
+.dm-closed {display: grid; gap: 12px; justify-items: start; padding: 20px; border-radius: 10px; border: 1px dashed #444547; color: #a9abad}
+.dm-closed[hidden], .dm-drop[hidden] {display: none}
+.dm-drop {position: absolute; z-index: 6; width: 15rem; padding: 5px; border-radius: 8px; background: rgba(236,236,235,.98); color: #161616; font: 13px/1.35 -apple-system, BlinkMacSystemFont, system-ui, sans-serif; box-shadow: 0 18px 40px rgba(0,0,0,.4), 0 0 0 .5px rgba(0,0,0,.35)}
+.dm-drop hr {border: 0; border-top: 1px solid rgba(0,0,0,.12); margin: 5px 10px}
+.dm-drop .sub-row {width: 100%; border: 0; background: none; font: inherit; color: inherit; text-align: left; cursor: default}
+.dm-drop .sub-row:focus-visible {background: #2f63d3; color: #fff; outline: 0}
+.dm-drop-head {padding: 4px 10px 2px; font-size: 11.5px; font-weight: 600; color: rgba(0,0,0,.5)}
+.dm-drop-note {margin: 5px 5px 2px; padding: 6px 8px; border-radius: 5px; background: rgba(196,54,111,.1); color: #8a1f4b; font-size: 12px}
+.dm .ni[role="button"] {cursor: default}
+.dm .ni:focus-visible {outline: 2px solid var(--bx-accent); outline-offset: 1px}
+.dm-needle {transform-box: view-box; transform-origin: 156px 142px; transition: transform .8s cubic-bezier(.3,1.35,.5,1)}
+.dm-caption {margin-top: 14px; text-align: center; font-size: 14px; color: var(--bx-muted)}
+.dm-cta {justify-content: center; margin-top: 18px}
+.dm-cta .brew {margin: 0}
+.dm-explain {padding-block: clamp(48px, 7vw, 80px) 24px}
+.dm-explain h2 {font-family: var(--bx-display); font-weight: 700; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.04}
+.dm-cards {display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 24px}
+.dm-cards h3 {font: 600 20px/1.2 var(--bx-display)}
+.dm-cards p {color: var(--bx-ink2)}
+@media (max-width: 880px) {
+  .dm-grid {grid-template-columns: minmax(0, 1fr)}
+  .dm-panel {justify-self: center}
+  .dm-cards {grid-template-columns: minmax(0, 1fr)}
+}
+@media (prefers-reduced-motion: reduce) {
+  .dm-ico, .dm-needle, .dm-chip {transition: none}
+}
