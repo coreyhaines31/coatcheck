@@ -4,5 +4,15 @@
   "buildCommand": "make lint",
   "installCommand": "",
   "outputDirectory": "dist",
-  "trailingSlash": true
+  "trailingSlash": true,
+  "rewrites": [
+    {
+      "source": "/download",
+      "destination": "/api/download"
+    },
+    {
+      "source": "/download/",
+      "destination": "/api/download"
+    }
+  ]
 }

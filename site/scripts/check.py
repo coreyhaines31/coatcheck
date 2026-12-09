@@ -28,6 +28,8 @@ class Page(HTMLParser):
             self.refs.append(attrs['href'])
 
 root = Path(__file__).resolve().parent.parent / 'dist'
+# Served by api/download.js through a rewrite in vercel.json, not a page in dist.
+routes = {'/download/'}
 pages = {}
 for file in root.rglob('*.html'):
     page = Page()
@@ -51,7 +53,7 @@ for file, page in pages.items():
     for ref in page.links + page.refs:
         assert ref, f'Empty reference: {file}'
         url = urlsplit(ref)
-        if url.scheme or url.netloc:
+        if url.scheme or url.netloc or url.path in routes:
             continue
         path = unquote(url.path)
         target = (root / path.lstrip('/')) if path.startswith('/') else (file.parent / path)
