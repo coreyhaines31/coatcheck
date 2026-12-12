@@ -35,6 +35,7 @@ app = {
     'downloadUrl': site + 'download/',
     'image': site + 'og.png',
     'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'},
+    'author': {'@type': 'Person', '@id': 'https://corey.co/#person', 'name': 'Corey Haines', 'url': 'https://corey.co/'},
 }
 
 sections = {'guides': 'Guides', 'alternatives': 'Alternatives'}
