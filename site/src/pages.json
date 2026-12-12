@@ -167,5 +167,15 @@
     "og_description": "Bartender vs Ice in October 2026: price, features, permissions, and macOS 27 support, plus a free option for icons hidden by the notch.",
     "body_class": "article-page",
     "updated": "2026-12-04"
+  },
+  {
+    "path": "about/index.html",
+    "title": "About Coat Check: the free Mac app by Corey Haines",
+    "crumb": "About",
+    "description": "Why Corey Haines built Coat Check, the free Mac app that reaches menu bar icons the notch hides, and the other free Mac apps he makes.",
+    "og_title": "About Coat Check and Corey Haines",
+    "og_description": "Why Corey Haines built Coat Check, the free Mac app that reaches menu bar icons the notch hides, and the other free Mac apps he makes.",
+    "body_class": "article-page",
+    "updated": "2026-12-12"
   }
 ]
