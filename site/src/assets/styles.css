@@ -31,55 +31,80 @@ img {max-width: 100%}
 .site-header .bx-nav {padding-block: 14px}
 .site-header nav {margin-left: auto}
 .header-cta {padding: 10px 16px; font-size: 14px}
-@media (max-width: 640px) {
-  .site-header nav {order: 3; width: 100%; margin-left: 0; gap: 18px; font-size: 14.5px}
-}
 
 /* Hero */
 .hero {padding-top: 72px}
 .hero .bx-hero-grid {padding-block: 40px 64px}
-@media (max-width: 640px) {.hero {padding-top: 100px}}
 .stage {margin: 0; min-width: 0}
 .stage figcaption {margin-top: 12px; text-align: center; font-size: 14px; color: var(--bx-ink2)}
-.stage-mount {padding: 28px 20px 30px; gap: 0; justify-items: stretch}
-.stage-mount .pop {justify-self: end; margin-right: 8px}
-@media (max-width: 480px) {.stage-mount {padding-inline: 12px} .stage-mount .pop {margin-right: 0}}
+.stage figcaption a {text-decoration: underline; text-underline-offset: .2em}
+.stage-mount {padding: 26px 14px; gap: 0; grid-template-columns: minmax(0, 1fr); justify-items: stretch; container-type: inline-size; align-content: start; min-height: 472px}
+.stage-mount .pop {justify-self: end; width: 268px}
+.cc-result {font-size: 16px; line-height: 1.35; min-height: 2.7em; margin: 18px auto 0; max-width: 38ch; text-align: center; color: #ededee; text-wrap: balance}
 /* The menu bar the popover hangs from: dark glass with the notch in the middle. */
-.cc-bar {position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 28px; margin-bottom: 6px; padding: 0 10px; border-radius: 5px; background: #2a2a2c; box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 0 0 1px #000; color: #e6e7e8; font: 12.5px/1 -apple-system, BlinkMacSystemFont, system-ui, sans-serif}
+.cc-bar {position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; height: 38px; margin-bottom: 10px; padding: 0 10px; border-radius: 5px; background: #2a2a2c; box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 0 0 1px #000; color: #e6e7e8; font: 12.5px/1 -apple-system, BlinkMacSystemFont, system-ui, sans-serif}
 .cc-left, .cc-right {display: flex; align-items: center; gap: 12px; white-space: nowrap}
 .cc-left strong {font-weight: 650}
 .cc-apple {width: 10px; height: 12px; border-radius: 45% 45% 50% 50%; background: #e6e7e8}
-.cc-notch {position: absolute; left: 50%; top: 0; width: 26%; height: 22px; translate: -50% 0; background: #000; border-radius: 0 0 9px 9px}
-.cc-glyph {display: grid; place-items: center; width: 26px; height: 20px; border-radius: 5px}
-.cc-glyph svg {width: 16px; height: 16px}
-.cc-glyph.is-active {background: rgba(255,255,255,.18)}
+.cc-notch {position: absolute; left: 50%; top: 0; width: 26%; height: 30px; translate: -50% 0; background: #000; border-radius: 0 0 9px 9px}
 .cc-clock {font-variant-numeric: tabular-nums}
-@media (max-width: 520px) {.cc-left span:not(.cc-apple), .cc-left strong {display: none} .cc-notch {width: 34%}}
+.cc-right {gap: 9px}
+.cc-right svg {width: 17px; height: 17px}
+.cc-glyph {display: grid; place-items: center; width: 38px; height: 34px; border: 0; border-radius: 6px; color: white; background: transparent; cursor: pointer}
+.cc-glyph[aria-expanded="true"], .cc-glyph:hover {background: #606063}
+.cc-glyph svg {width: 21px; height: 21px}
+@container (max-width: 430px) {
+  .cc-left span:not(.cc-apple), .cc-clock {display: none}
+}
+@container (max-width: 290px) {.cc-right > svg:first-child {display: none}}
 .cc-count {justify-self: center; margin: 2px 0 10px; padding: 5px 11px; border-radius: 99px; font: 12px/1.2 -apple-system, BlinkMacSystemFont, system-ui, sans-serif; color: #cfd0d1; background: rgba(255,255,255,.07); box-shadow: inset 0 0 0 1px rgba(255,255,255,.12)}
 .cc-count::before {content: "↑ "; opacity: .7}
 
 /* Hero submenus: a row's own menu opens beside it on hover, tap or keyboard, in the same light Brushed menu material. */
 .stage .has-sub {position: relative; cursor: default}
-.stage .has-sub:focus-visible {outline: 2px solid var(--bx-accent); outline-offset: 1px}
+.stage button.ni, .stage button.sub-row {width: 100%; text-align: left; font: inherit; color: inherit; border: none; background: none; cursor: pointer; min-height: 34px}
+.stage button.ni {min-height: 44px}
+.stage button.ni[aria-expanded="true"], .stage button.ni:hover, .stage button.sub-row:hover {background: #2f63d3; color: white}
+.stage button:focus-visible {outline: 2px solid #111; outline-offset: -2px; box-shadow: inset 0 0 0 4px white}
+.stage .ni[aria-expanded="true"] + .sub {display: block}
+.stage .nh {color: #515153; padding-block: 7px; font-size: 13px}
+.stage .ni .nt small {opacity: .9}
+.stage-mount .menuwrap {font-size: 14px}
 .stage .sub {display: none; position: absolute; z-index: 4; top: -5px; right: calc(100% + 10px); width: 12.5rem; padding: 5px; border-radius: 8px; background: rgba(236,236,235,.98); color: #161616; text-align: left; box-shadow: 0 18px 40px rgba(0,0,0,.32), 0 0 0 .5px rgba(0,0,0,.35); cursor: default}
 .stage .sub hr {border: 0; border-top: 1px solid rgba(0,0,0,.12); margin: 5px 10px}
-.stage .sub-row {display: block; padding: 3px 10px; border-radius: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis}
+.stage .sub-row {display: block; padding: 5px 8px; border-radius: 4px}
 .stage .sub-row:hover {background: #2f63d3; color: #fff}
-.stage .sub-row.is-disabled, .stage .sub-row.is-disabled:hover {background: none; color: rgba(0,0,0,.45)}
-.stage .has-sub.is-open {background: #2f63d3; color: #fff}
-.stage .has-sub.is-open > .sub {display: block}
-@media (hover: hover) and (min-width: 641px) {
-  .stage .has-sub:hover > .sub {display: block}
+.stage .sub-row.is-disabled, .stage .sub-row.is-disabled:hover {background: none; color: #59595a}
+.stage-mount .sub {width: 204px; top: -5px}
+.stage-mount .has-sub:last-child .sub {top: auto; bottom: -4px}
+.stage-mount .pop[hidden] {display: none}
+.cc-result::before {content: 'Sample menu'; display: block; font: 600 12px/1 var(--bx-display-caps); text-transform: uppercase; letter-spacing: .2em; color: #babbbe; margin-bottom: 10px}
+.stage-mount:has(.pop[hidden]) .cc-result {margin-top: 120px}
+@container (width > 465px) {
+  .stage-mount .pop, .cc-result {grid-area: 2 / 1}
+  .cc-result {align-self: start; width: calc(100% - 280px); margin: 50px 0 0; padding-inline: 8px; font-size: 18px}
 }
-/* With nothing hovered or opened, wide screens show one row open, as the menu looks mid-use. */
-@media (min-width: 1200px) {
-  .stage .nmenu:not(:hover):not(:has(.is-open)) .is-default {background: #2f63d3; color: #fff}
-  .stage .nmenu:not(:hover):not(:has(.is-open)) .is-default > .sub {display: block}
+@container (max-width: 465px) {
+  .stage-mount .pop {width: 100%; max-width: 340px; justify-self: center}
+  .stage-mount .fas > svg, .stage-mount .labs {display: none}
+  .stage-mount .sub {position: static; width: auto; margin: 4px 0 4px 18px; background: #fff; box-shadow: 0 1px 5px #0003}
+  .stage-mount button.sub-row {min-height: 44px}
 }
-/* Phones: no room beside the menu, so the submenu stacks under its row. */
-@media (max-width: 640px) {
-  .stage .sub {position: static; grid-column: 1 / -1; width: auto; margin: 6px 0 2px 18px; box-shadow: 0 0 0 .5px rgba(0,0,0,.35), 0 4px 10px rgba(0,0,0,.18)}
-  .hover-hint {display: none}
+@media (max-width: 720px) {
+  .site-header nav {order: 3; width: 100%; gap: 8px; justify-content: space-between; font-size: 14px}
+  .home .site-header {position: static; background: var(--bx-brush)}
+  .hero {padding-top: 0}
+  .hero .bx-hero-grid {padding-block: 20px 32px; gap: 20px; grid-template-columns: minmax(0, 1fr)}
+  .hero .bx-lede {font-size: 17px; line-height: 1.4; margin-top: 12px}
+  .hero .bx-cta {margin-top: 18px}
+  .hero .bx-btn {justify-content: center; padding-inline: 10px; flex: 1 0 auto; font-size: 14px; min-height: 44px}
+  .hero .bx-meta {font-size: 13px}
+  .hero .bx-badge {letter-spacing: .16em}
+}
+@media (max-width: 350px) {
+  .site-header nav {gap: 4px; font-size: 13px}
+  .site-header .bx-nav {padding-inline: 12px}
+  .hero .bx-badge {letter-spacing: .09em}
 }
 
 /* Trust strip */
@@ -194,8 +219,10 @@ img {max-width: 100%}
 .get .bx-cta {margin-top: 22px}
 .get .fine {margin-top: 14px}
 .brew-label {margin-top: 26px; font: 600 12px/1 var(--bx-display-caps); letter-spacing: .2em; text-transform: uppercase; color: var(--bx-muted)}
-.brew {margin: 10px 0 0; line-height: 1.4}
-.brew code::before {content: "$ "; color: var(--bx-muted)}
+.brew {display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 10px 0 0; line-height: 1.6; white-space: normal; overflow-wrap: anywhere}
+.brew code {user-select: all; font-size: 13px}
+.brew button {margin-left: auto; padding: 10px 14px; cursor: pointer; font-size: 14px}
+.brew button[hidden] {display: none}
 .claim-stub {border-radius: 0; align-content: center; gap: 10px; text-align: center; color: #e9eaea}
 .claim-stub img {width: 88px; height: 88px}
 .stub-strip {font: 600 11px/1 var(--bx-display-caps); letter-spacing: .24em; text-transform: uppercase; background: #c9cbcc; color: #161616; padding: 5px 9px; border-radius: 2px}
@@ -291,12 +318,10 @@ kbd {padding: 1px 6px; border-radius: 4px; background: var(--bx-field); box-shad
 }
 
 /* Longform homepage */
-.hero-story {margin-top: 20px; font: 600 19px/1.35 var(--bx-display); color: var(--bx-ink)}
-.hero-story + .bx-lede {margin-top: 10px}
 .problem-quote {font: 500 22px/1.3 var(--bx-display); color: var(--bx-ink) !important; margin-bottom: 14px}
 .feature-copy p + p {margin-top: 12px}
 .feature-copy strong {color: var(--bx-ink); font-weight: 600}
-.gauge-panel {display: grid; place-items: center; padding: 32px 20px}
+.gauge-panel {display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; padding: 32px 20px}
 .list-panel, .settings-panel {display: grid; place-items: center; padding: 32px 24px}
 .list-menu {display: grid; width: min(100%, 16rem); padding: 5px; border-radius: 10px; font-size: 13px}
 .list-menu hr {width: calc(100% - 20px); margin: 5px 10px; border: 0; border-top: 1px solid rgba(0,0,0,.12)}
@@ -387,7 +412,11 @@ button.dm-ico:hover, .dm-ico.is-active, .dm-ico.is-pressed {background: rgba(255
 .dm-status {display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 14px 0 22px}
 .dm-status .cc-count {margin: 0}
 .dm-log {flex: 1 1 20rem; font-size: 14px; line-height: 1.45; color: #c4c5c7}
-.dm-grid {display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 28px; align-items: start}
+.dm-grid {display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 236px; align-items: start}
+.dm-panel {grid-area: 1 / 2; min-width: 0}
+.dm-panel summary {cursor: pointer}
+.dm-panel .pop[hidden] {display: none}
+.dm-panel .sub {width: 216px}
 .dm-apps {display: grid; gap: 12px; align-content: start; padding: 20px; border-radius: 10px; background: #232325; border: 1px solid #333436; color: #a9abad}
 .dm-apps h2 {font: 600 13px/1 var(--bx-display-caps); letter-spacing: .2em; text-transform: uppercase; color: #f0f0f0}
 .dm-apps p {font-size: 15px; line-height: 1.5}
@@ -402,7 +431,7 @@ button.dm-ico:hover, .dm-ico.is-active, .dm-ico.is-pressed {background: rgba(255
 .dm-chip.is-behind i, .dm-led.hid {background: #f0a32a; box-shadow: 0 0 6px #f0a32a}
 .dm-legend {display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font-size: 13px !important; color: #8f9192}
 .dm-legend .dm-led.hid {margin-left: 10px}
-.dm-reset {justify-self: start; padding: 9px 14px; font-size: 14px}
+.dm-reset.bx-btn, .dm-closed .bx-btn {justify-self: start; padding: 11px 14px; font-size: 14px; color: #eee; box-shadow: inset 0 0 0 1px #888; background: transparent; cursor: pointer}
 .dm-panel .pop {width: 340px; max-width: 100%}
 .dm-closed {display: grid; gap: 12px; justify-items: start; padding: 20px; border-radius: 10px; border: 1px dashed #444547; color: #a9abad}
 .dm-closed[hidden], .dm-drop[hidden] {display: none}
@@ -412,20 +441,30 @@ button.dm-ico:hover, .dm-ico.is-active, .dm-ico.is-pressed {background: rgba(255
 .dm-drop .sub-row:focus-visible {background: #2f63d3; color: #fff; outline: 0}
 .dm-drop-head {padding: 4px 10px 2px; font-size: 11.5px; font-weight: 600; color: rgba(0,0,0,.5)}
 .dm-drop-note {margin: 5px 5px 2px; padding: 6px 8px; border-radius: 5px; background: rgba(196,54,111,.1); color: #8a1f4b; font-size: 12px}
-.dm .ni[role="button"] {cursor: default}
-.dm .ni:focus-visible {outline: 2px solid var(--bx-accent); outline-offset: 1px}
 .dm-needle {transform-box: view-box; transform-origin: 156px 142px; transition: transform .8s cubic-bezier(.3,1.35,.5,1)}
 .dm-caption {margin-top: 14px; text-align: center; font-size: 14px; color: var(--bx-muted)}
 .dm-cta {justify-content: center; margin-top: 18px}
-.dm-cta .brew {margin: 0}
 .dm-explain {padding-block: clamp(48px, 7vw, 80px) 24px}
 .dm-explain h2 {font-family: var(--bx-display); font-weight: 700; font-size: clamp(30px, 3.6vw, 44px); line-height: 1.04}
 .dm-cards {display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 24px}
 .dm-cards h3 {font: 600 20px/1.2 var(--bx-display)}
 .dm-cards p {color: var(--bx-ink2)}
+@media (max-width: 1000px) {
+  .dm-grid {gap: 24px}
+  .dm-panel .sub {position: static; width: auto; margin: 4px 0 4px 18px; background: white; box-shadow: 0 1px 5px #0003}
+  .dm-panel button.sub-row {min-height: 44px}
+}
 @media (max-width: 880px) {
   .dm-grid {grid-template-columns: minmax(0, 1fr)}
-  .dm-panel {justify-self: center}
+  .dm-panel {grid-area: auto; justify-self: center; max-width: 100%}
+  .dm-mount {grid-template-columns: minmax(0, 1fr)}
+  .dm-apps {padding: 14px}
+  .dm-status {justify-content: center; text-align: center; margin: 8px 0 14px}
+  .demo-head {gap: 10px; padding-block: 16px}
+  .demo-head .lede {font-size: 16px; line-height: 1.4}
+  .dm-panel .fas {padding: 7px; gap: 4px}
+  .dm-panel .fas > svg {width: 175px; justify-self: center}
+  .dm-panel .labs {display: none}
   .dm-cards {grid-template-columns: minmax(0, 1fr)}
 }
 @media (prefers-reduced-motion: reduce) {

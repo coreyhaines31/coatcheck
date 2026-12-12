@@ -10,7 +10,8 @@ source = root / 'src'
 output = root / 'dist'
 layout = Template((source / 'layouts/base.html').read_text())
 release = '0.2.0'
-download_url = f'https://github.com/coreyhaines31/coatcheck/releases/download/v{release}/CoatCheck-{release}-arm64.dmg'
+# Served by api/download.js (see vercel.json), which redirects to the newest release's disk image.
+download_url = '/download/'
 partials = {name: (source / f'layouts/{name}.html').read_text().strip() for name in ('header', 'footer', 'get-coatcheck')}
 
 
@@ -31,7 +32,7 @@ app = {
     'applicationCategory': 'UtilitiesApplication',
     'operatingSystem': 'macOS 14 to 26 (Apple silicon)',
     'license': 'https://opensource.org/licenses/MIT',
-    'downloadUrl': 'https://github.com/coreyhaines31/coatcheck/releases/latest',
+    'downloadUrl': site + 'download/',
     'image': site + 'og.png',
     'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'},
 }

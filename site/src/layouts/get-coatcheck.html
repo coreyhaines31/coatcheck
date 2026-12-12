@@ -3,13 +3,13 @@
     <div class="get-copy">
       <p class="label">Get Coat Check</p>
       <h2 id="get-title">Get every menu bar icon back.</h2>
-      <p>Free, with no account and no subscription. It takes a minute to install, and if it isn’t for you, it uninstalls just as fast.</p>
+      <p>Open the disk image, drag Coat Check to Applications, then launch it. Click the bellows in your menu bar and choose <strong>Allow Accessibility Access…</strong> so Coat Check can open other apps’ menus.</p>
       <div class="bx-cta">
         <a class="bx-btn" href="{{download_url}}">Download free for Mac <span aria-hidden="true">↓</span></a>
         <a class="bx-btn sec" href="https://github.com/coreyhaines31/coatcheck">View source code <span aria-hidden="true">↗</span></a>
       </div>
       <p class="brew-label">Or install with Homebrew</p>
-      <pre class="brew bx-code"><code>brew install --cask coreyhaines31/tap/coatcheck</code></pre>
+      <div class="brew bx-code"><code>brew install --cask coreyhaines31/tap/coatcheck</code><button class="bx-btn sec" type="button" hidden aria-live="polite">Copy command</button></div>
       <p class="fine">Version {{release}} · macOS 14 to 26 · Apple silicon · Signed and notarized</p>
     </div>
     <div class="bx-mount claim-stub" aria-hidden="true">
@@ -21,3 +21,19 @@
     </div>
   </div>
 </section>
+<script>
+  if (navigator.clipboard) {
+    const copy = document.querySelector('.brew button');
+    const command = document.querySelector('.brew code');
+    copy.hidden = false;
+    copy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(command.textContent);
+        copy.textContent = 'Copied ✓';
+      } catch {
+        window.getSelection().selectAllChildren(command);
+        copy.textContent = 'Copy manually';
+      }
+    });
+  }
+</script>

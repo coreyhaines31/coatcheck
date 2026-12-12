@@ -12,7 +12,7 @@ The static site for https://coatcheckformac.com, generated from shared layouts. 
 
 Run `make build` to generate `dist/`, or `make lint` to build and check structure, links, assets, and the TracerKit loader. `make images` re-renders the social card from `scripts/og.html` and copies the app icon in as the touch icon (run `make app` in the app folder first). The build uses Python's standard library only.
 
-The look is the Mac app family's Brushed design: `src/assets/brushed.css` and `popover.css` are copied from `mac-app-kit/site-kit` (edit them there, then copy them in), and `styles.css` maps this site's sections onto them. Coat Check's raspberry `#c4366f` appears only as pilot lights. The homepage hero mounts the static Brushed popover from `site-kit/popovers/coat.html`.
+The look is the Mac app family's Brushed design: `src/assets/brushed.css` and `popover.css` are copied from `mac-app-kit/site-kit` (edit them there, then copy them in), and `styles.css` maps this site's sections onto them. Coat Check's raspberry `#c4366f` appears only as pilot lights. The homepage adapts the Brushed popover from `site-kit/popovers/coat.html`. It shares submenu interactions with the live demo through `src/assets/menu.js`.
 
 ## Hosting
 
