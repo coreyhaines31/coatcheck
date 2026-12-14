@@ -43,10 +43,17 @@ enum MenuBarItems {
     static func all() -> [MenuBarItem] {
         let me = ProcessInfo.processInfo.processIdentifier
         let clear = clearArea()
-        var all = NSWorkspace.shared.runningApplications
+        let running = NSWorkspace.shared.runningApplications
+        var found = running
             .filter { ($0.processIdentifier != me && $0.activationPolicy != .prohibited) || isSystemOwner($0) }
-            .flatMap { items(of: $0, clear: clear) }
-            .sorted { $0.frame.minX < $1.frame.minX }
+            .flatMap(extras(of:))
+        let agent = running.first { $0.bundleIdentifier == Overflow.hostBundleIdentifier }
+        found += hostedButtons(in: agent, skipping: me)
+        var all = MenuBarIcons.merge(found.map(\.icon)).map { kept in
+            let icon = found[kept.index]
+            return MenuBarItem(app: icon.app, element: icon.element, frame: icon.frame, label: kept.label,
+                               isVisible: Overflow.isVisible(icon.frame, clearFrom: clear.from, screenMaxX: clear.maxX))
+        }
         for (index, name) in Overflow.hostedNames(bundleIdentifiers: all.map(\.app.bundleIdentifier)).enumerated() {
             all[index].hostedName = name
         }
@@ -81,19 +88,42 @@ enum MenuBarItems {
         return (from, screen.frame.maxX)
     }
 
-    private static func items(of app: NSRunningApplication, clear: (from: CGFloat, maxX: CGFloat)) -> [MenuBarItem] {
+    private typealias Found = (app: NSRunningApplication, element: AXUIElement, frame: CGRect, icon: MenuBarIcons.Found)
+
+    /// An app's icons under its extras menu bar: every app's on macOS 27.0.1, only Apple's own on 27.2.1.
+    private static func extras(of app: NSRunningApplication) -> [Found] {
         let element = AXUIElementCreateApplication(app.processIdentifier)
         AXUIElementSetMessagingTimeout(element, 0.25)
-        guard let bar: AXUIElement = attribute(element, kAXExtrasMenuBarAttribute),
-              let children: [AXUIElement] = attribute(bar, kAXChildrenAttribute) else { return [] }
-        return children.compactMap { child in
-            guard let frame = frame(of: child), frame.width > 0 else { return nil }
-            let label = [kAXTitleAttribute, kAXDescriptionAttribute, kAXHelpAttribute]
-                .lazy.compactMap { (key: String) -> String? in attribute(child, key) }
-                .first { !$0.isEmpty } ?? ""
-            return MenuBarItem(app: app, element: child, frame: frame, label: label,
-                               isVisible: Overflow.isVisible(frame, clearFrom: clear.from, screenMaxX: clear.maxX))
+        guard let bar: AXUIElement = attribute(element, kAXExtrasMenuBarAttribute) else { return [] }
+        return children(of: bar).compactMap { describe($0, owner: app, source: .extrasMenuBar) }
+    }
+
+    /// macOS 27.2.1 puts other apps' icons in MenuBarAgent's window, one group per icon. The groups belong to
+    /// MenuBarAgent and answer AXPress too, so look inside them: each button there belongs to the app that owns
+    /// the icon. MenuBarAgent's own entries are Apple's extras, which `MenuBarIcons.merge` leaves out.
+    private static func hostedButtons(in agent: NSRunningApplication?, skipping me: pid_t) -> [Found] {
+        guard let agent else { return [] }
+        let element = AXUIElementCreateApplication(agent.processIdentifier)
+        AXUIElementSetMessagingTimeout(element, 0.25)
+        let windows: [AXUIElement] = attribute(element, kAXWindowsAttribute) ?? []
+        return windows.flatMap(children(of:)).flatMap(children(of:)).compactMap { button in
+            var pid: pid_t = 0
+            guard AXUIElementGetPid(button, &pid) == .success, pid != me,
+                  let owner = NSRunningApplication(processIdentifier: pid) else { return nil }
+            AXUIElementSetMessagingTimeout(button, 0.25)
+            return describe(button, owner: owner, source: .hostWindow)
         }
+    }
+
+    private static func describe(_ element: AXUIElement, owner: NSRunningApplication, source: MenuBarIcons.Source) -> Found? {
+        guard let frame = frame(of: element) else { return nil }
+        let icon = MenuBarIcons.Found(source: source, bundleIdentifier: owner.bundleIdentifier, appName: owner.localizedName,
+                                      title: attribute(element, kAXTitleAttribute),
+                                      description: attribute(element, kAXDescriptionAttribute),
+                                      help: attribute(element, kAXHelpAttribute),
+                                      identifier: attribute(element, kAXIdentifierAttribute),
+                                      x: frame.minX, width: frame.width)
+        return (owner, element, frame, icon)
     }
 
     private static func frame(of element: AXUIElement) -> CGRect? {
