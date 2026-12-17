@@ -210,6 +210,31 @@ img {max-width: 100%}
 .bx-faq p a, .hub-foot a {color: var(--bx-ink); text-decoration: underline; text-decoration-color: var(--bx-muted); text-underline-offset: .2em}
 .bx-faq code {overflow-wrap: anywhere}
 
+/* Founder letter */
+.founder {display: grid; grid-template-columns: 26% minmax(0, 1fr); gap: 24px clamp(36px, 6vw, 80px); max-width: 1040px}
+.founder h2 {font-weight: 600}
+.founder h2 span {font-weight: 300}
+.founder figure {grid-area: 1 / 1 / 3; margin: 0}
+.founder figure img {display: block; width: 100%; height: auto; border-radius: 10px; box-shadow: 0 0 0 1px rgba(0,0,0,.16)}
+.founder figcaption {margin-top: 14px; font-size: 15px; color: var(--bx-muted)}
+.founder figcaption strong {display: block; font-size: 18px}
+.founder strong {color: var(--bx-ink); font-weight: 600}
+.letter {display: grid; gap: 14px; font-size: 18px; color: var(--bx-ink2); text-wrap: pretty}
+.letter em {display: block; margin-block: 6px; font: italic 600 24px/1.28 var(--bx-display); font-synthesis: style; color: var(--bx-ink); text-wrap: balance}
+.letter img {width: 172px; height: auto; margin-top: 6px}
+@media (prefers-color-scheme: dark) {
+  .letter img {filter: invert(1)}
+}
+@media (max-width: 760px) {
+  .founder {grid-template-columns: minmax(0, 1fr); gap: 20px}
+  .founder figure {grid-area: auto; display: flex; align-items: center; gap: 14px}
+  .founder figure img {width: 60px; height: 60px; border-radius: 50%; object-fit: cover; object-position: center 25%}
+  .founder figcaption {margin: 0}
+  .letter {font-size: 17px}
+  .letter em {font-size: 22px}
+  .letter img {width: 148px}
+}
+
 /* Get it: a brushed plate with the app's nameplate mounted beside it. */
 .get {padding-block: 8px 72px}
 .get-card {display: grid; grid-template-columns: minmax(0, 1fr) 15rem; gap: 0; border-radius: 12px; overflow: hidden; background: var(--bx-brush); box-shadow: 0 0 0 1px rgba(0,0,0,.25)}
